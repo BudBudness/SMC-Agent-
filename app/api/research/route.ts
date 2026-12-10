@@ -1,19 +1,11 @@
 import {NextResponse} from "next/server";
 import {gunzipSync} from "node:zlib";
 import {getCloudflareContext} from "@opennextjs/cloudflare";
-import {requireCloudflareAccess} from "@/lib/cloudflare-access";
+import {requireCloudflareAccess} from "../../../lib/cloudflare-access";
 
 export const dynamic = "force-dynamic";
 
 type Resource = "runs" | "reports" | "hypotheses" | "evidence";
-interface StoredRecord {
-  id: string;
-  resource: Resource;
-  run_id: string | null;
-  created_at: string;
-  updated_at: string;
-  payload_json: string;
-}
 interface Env {
   DB: D1Database;
   CF_ACCESS_TEAM_DOMAIN: string;
@@ -23,7 +15,6 @@ interface Env {
 }
 
 const BASE="https://github.com/BudBudness/SMC-Agent-/releases/download/research-data";
-const allowedResources: Resource[]=["runs","reports","hypotheses","evidence"];
 
 async function runtime() {
   const context=await getCloudflareContext({async:true});
