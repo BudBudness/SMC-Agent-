@@ -9,16 +9,18 @@
 - No Supabase or Vercel dependency in the final production runtime.
 
 ## Current verified source state
-- `app/api/research/route.ts` previously called Supabase REST directly.
+- `app/api/research/route.ts` on this migration branch now uses Cloudflare D1 and validates Cloudflare Access JWTs.
 - `api/research_engine.py` is a Vercel Python function using pandas and the canonical SMC pipeline.
 - `vercel.json` contains Vercel-specific Python function settings.
-- `app/page.tsx` labels research history as persisted in Supabase.
+- `app/page.tsx` now labels research history as persisted in Cloudflare D1.
 - The historical dataset and MTF/report artifacts are already published as GitHub Releases.
 
 ## Data model
 D1 migration `migrations/d1/0001_smc_records.sql` creates an append/update JSON envelope table. This deliberately preserves every source column in `payload_json` during the first migration. It avoids destructive schema assumptions while the production Supabase schema and foreign keys are being inventoried.
 
 ## One-time data migration
+
+The migration script is resumable through upserts, but it has not been run because source project access and the required Cloudflare/Supabase secrets are not available in this session.
 The script `scripts/migrate_supabase_to_d1.mjs` exports all rows from:
 - smc_research_runs
 - smc_reports
@@ -45,10 +47,10 @@ Required CI secrets:
 8. Only after the Cloudflare production cutover is verified and a final backup is retained: revoke the temporary Supabase key, pause then delete the Supabase project, and delete the Vercel project. Those external account deletions are intentionally not performed by this code migration.
 
 ## Blockers to final retirement
-- The linked Supabase connector currently returns no accessible projects, so production schema/row counts/RLS cannot be inspected from this session.
-- The linked Vercel deployment context currently returns no linked projects for this repository.
-- No Cloudflare account binding/database ID or deploy credentials are available to this session.
-- The current Python engine must be containerized for Cloudflare; simply deleting `vercel.json` would break research execution.
+- The connected Supabase integration currently returns zero accessible projects, so production schema/row counts/RLS cannot be inspected from this session.
+- The connected Vercel deployment context currently returns zero linked projects for this repository.
+- No Cloudflare account binding/database ID or deploy credentials are available to this session. The deployment workflow requires repository secrets and a D1 database ID.
+- The canonical Python engine has a Container adapter and Docker image on this branch; the Container has not yet been built or deployed.
 
 ## Acceptance criteria
 - Zero Supabase URL, key, SDK, REST or runtime references in application source and CI.
