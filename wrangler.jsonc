@@ -7,7 +7,7 @@
   "workers_dev":true,
   "assets":{"directory":".open-next/assets","binding":"ASSETS"},
   "d1_databases":[
-    {"binding":"DB","database_name":"henryz-smc-intelligence","database_id":"REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID","migrations_dir":"migrations/d1"}
+    {"binding":"DB","database_name":"henryz-smc-intelligence","database_id":"00000000-0000-4000-8000-000000000000","migrations_dir":"migrations/d1"}
   ],
   "observability":{"enabled":true}
 }
