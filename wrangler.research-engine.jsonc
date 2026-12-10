@@ -1,0 +1,12 @@
+{
+  "$schema":"node_modules/wrangler/config-schema.json",
+  "name":"henryz-smc-research-engine",
+  "main":"cloudflare/research-engine/worker.ts",
+  "compatibility_date":"2026-12-10",
+  "observability":{"enabled":true},
+  "containers":[
+    {"class_name":"ResearchEngine","image":"./Dockerfile.research-engine","max_instances":1}
+  ],
+  "durable_objects":{"bindings":[{"name":"RESEARCH_ENGINE","class_name":"ResearchEngine"}]},
+  "exports":{"ResearchEngine":{"type":"durable-object","storage":"sqlite"}}
+}
