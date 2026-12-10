@@ -1,0 +1,13 @@
+{
+  "$schema":"node_modules/wrangler/config-schema.json",
+  "name":"henryz-smc-intelligence",
+  "main":".open-next/worker.js",
+  "compatibility_date":"2026-12-10",
+  "compatibility_flags":["nodejs_compat"],
+  "workers_dev":true,
+  "assets":{"directory":".open-next/assets","binding":"ASSETS"},
+  "d1_databases":[
+    {"binding":"DB","database_name":"henryz-smc-intelligence","database_id":"REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID","migrations_dir":"migrations/d1"}
+  ],
+  "observability":{"enabled":true}
+}
