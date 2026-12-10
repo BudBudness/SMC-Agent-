@@ -25,6 +25,6 @@
     "@types/react-dom": "19.1.2",
     "typescript": "5.8.3",
     "wrangler": "^4.53.0",
-    "@cloudflare/containers": "^0.14.0"
+    "@cloudflare/containers": "^0.3.7"
   }
 }
