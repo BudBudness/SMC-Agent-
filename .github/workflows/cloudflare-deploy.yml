@@ -51,7 +51,7 @@ jobs:
           python - <<'PY'
           import json, os
           path="wrangler.jsonc"
-          raw=open(path).read().replace("REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID",os.environ["D1_DATABASE_ID"])
+          raw=open(path).read().replace("00000000-0000-4000-8000-000000000000",os.environ["D1_DATABASE_ID"])
           open(path,"w").write(raw)
           PY
       - name: Install application dependencies
