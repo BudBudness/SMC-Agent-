@@ -22,6 +22,6 @@ export default {
       return Response.json({error:"Unauthorized"},{status:401});
     const id=env.RESEARCH_ENGINE.idFromName("canonical-eurusd-engine");
     const stub=env.RESEARCH_ENGINE.get(id);
-    return stub.fetch(new Request("http://container/run",request));
+    return stub.fetch(new Request("http://container/run",{method:request.method,headers:request.headers,body:request.body}));
   }
 };
